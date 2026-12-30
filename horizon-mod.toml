@@ -1,0 +1,13 @@
+id = "skyblock_islands"
+name = "Skyblock Island Generator"
+version = "0.1.0"
+description = "Generates classic L-shaped Skyblock starter islands with an oak tree, bedrock anchor, and stocked starter chest on a spaced multiplayer grid with persistent UUID assignments."
+authors = ["Simopich"]
+license = "MIT"
+api = "0.2"
+side = "server"
+capabilities = ["registries"]
+
+[wasm]
+sha512 = "62fb0048a71f0786da1a7817a7bbea917a48fb8f18ab3b5736e850700f3a4f73f85706a7eaae15bc97d5d921bde2c0a3cd28478c548169d4a89275d497e43ba1"
+toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"
