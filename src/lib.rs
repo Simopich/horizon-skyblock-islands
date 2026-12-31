@@ -137,7 +137,7 @@ impl SkyblockIslands {
             .unwrap_or_else(|e| e.into_inner())
             .allocate(uuid, dimension, cfg.island_spacing, island_y);
 
-        build_island(host, level, record.origin);
+        build_island(host, level, record.origin, cfg.spawn_starter_chest);
         set_player_respawn(host, player, &record);
         teleport_to_island(host, player, &record);
         self.save_if_dirty(host);
@@ -211,7 +211,7 @@ impl SkyblockIslands {
         clear_island_area(host, level, existing.origin);
         let new_y = cfg.clamped_island_y(level.height(host));
         let new_origin = [existing.origin[0], new_y, existing.origin[2]];
-        build_island(host, level, new_origin);
+        build_island(host, level, new_origin, cfg.spawn_starter_chest);
 
         let updated = self
             .store
@@ -328,13 +328,21 @@ fn clear_island_area(host: &mut dyn ServerHost, level: LevelRef, origin: [i32; 3
     }
 }
 
-fn build_island(host: &mut dyn ServerHost, level: LevelRef, origin: [i32; 3]) {
+fn build_island(
+    host: &mut dyn ServerHost,
+    level: LevelRef,
+    origin: [i32; 3],
+    spawn_starter_chest: bool,
+) {
     let min = [origin[0] - 4, origin[1], origin[2] - 4];
     let max = [origin[0] + 8, origin[1] + 10, origin[2] + 6];
     ensure_chunks_loaded(host, level, min, max);
 
     let flags = BlockUpdateFlags::CLIENTS | BlockUpdateFlags::NEIGHBORS;
     for entry in starter_island_blocks() {
+        if !spawn_starter_chest && entry.block_id == "minecraft:chest" {
+            continue;
+        }
         let Some(block_key) = host.block_key(entry.block_id) else {
             continue;
         };
@@ -349,7 +357,9 @@ fn build_island(host: &mut dyn ServerHost, level: LevelRef, origin: [i32; 3]) {
         let _ = level.set_block(host, pos, block_state, flags);
     }
 
-    stock_starter_chest(host, level, chest_position(origin));
+    if spawn_starter_chest {
+        stock_starter_chest(host, level, chest_position(origin));
+    }
 }
 
 fn stock_starter_chest(host: &mut dyn ServerHost, level: LevelRef, chest_pos: [i32; 3]) {
@@ -423,6 +433,12 @@ impl Hooks for SkyblockIslands {
     }
 
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
+        if let Ok(path) = ConfigPath::new("server.toml")
+            && let Ok(bytes) = host.data_files().read(&path)
+            && let Ok(text) = std::str::from_utf8(&bytes)
+        {
+            self.apply_config_text(text);
+        }
         self.ensure_loaded(host);
     }
 

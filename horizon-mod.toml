@@ -1,6 +1,6 @@
 id = "skyblock_islands"
 name = "Skyblock Island Generator"
-version = "0.2.0"
+version = "0.2.1"
 description = "Adds a Skyblock (Void) World Type preset and generates classic L-shaped Skyblock starter islands with an oak tree, bedrock anchor, and stocked starter chest on a spaced multiplayer grid."
 authors = ["Simopich"]
 license = "MIT"
@@ -9,5 +9,5 @@ side = "both"
 capabilities = ["registries"]
 
 [wasm]
-sha512 = "90c5a03fecf219f05dd5f02f99b42607e91d68c5fa7e3b5fa9b82aa3d286d1912029cc0551408e240c09fe53163aae4bc8d0136b443475b8b8cf47316cabf4c9"
+sha512 = "6085aa60cdf47ac60b50ae2c4d60cb6c96d92848fd8df4c03e52a9eaf2ee68aec6afc1beec294ea570880f0871330231e4fe144b270a8929f5d27c2134ba0225"
 toolchain = "1.99.1 58cf8f9c35b355199727627d07ae34a4e2846d67"

@@ -26,6 +26,10 @@ auto_create_on_first_join = true
 
 # Allow players to rebuild their starter island with /island reset.
 allow_reset = true
+
+# Place and stock the classic Skyblock starter chest (ice, lava, saplings, seeds, etc.).
+# Set to false for harder packs like SkyForge: Horizon that start with only grass, dirt, and a tree.
+spawn_starter_chest = true
 "#;
 
 /// Runtime server configuration parsed from `skyblock_islands-server.toml`.
@@ -35,6 +39,7 @@ pub struct ServerConfig {
     pub island_y: i32,
     pub auto_create_on_first_join: bool,
     pub allow_reset: bool,
+    pub spawn_starter_chest: bool,
 }
 
 impl Default for ServerConfig {
@@ -44,6 +49,7 @@ impl Default for ServerConfig {
             island_y: DEFAULT_ISLAND_Y,
             auto_create_on_first_join: true,
             allow_reset: true,
+            spawn_starter_chest: true,
         }
     }
 }
@@ -81,6 +87,11 @@ impl ServerConfig {
                 "allow_reset" => {
                     if let Some(parsed) = parse_bool(value) {
                         cfg.allow_reset = parsed;
+                    }
+                }
+                "spawn_starter_chest" => {
+                    if let Some(parsed) = parse_bool(value) {
+                        cfg.spawn_starter_chest = parsed;
                     }
                 }
                 _ => {}

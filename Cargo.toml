@@ -1,6 +1,6 @@
 [package]
 name = "skyblock_islands"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 license = "MIT"
 description = "Classic multiplayer Skyblock island generator for Horizon servers with spiral grid allocation, starter chest, persistent per-player assignments, and configurable server options."
